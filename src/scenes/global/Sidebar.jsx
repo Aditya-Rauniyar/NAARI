@@ -144,7 +144,7 @@ const Sidebar = () => {
                 ml="15px"
               >
                 <Typography variant="h3" color={colors.grey[100]}>
-                  Guard Up
+                  NAARII
                 </Typography>
                 <IconButton onClick={() => setIsCollapsed(!isCollapsed)}>
                   <MenuOutlinedIcon />
@@ -188,17 +188,17 @@ const Sidebar = () => {
               color={colors.grey[300]}
               sx={{ m: "15px 0 5px 20px" }}
             >
-              User Data
+              Authorities & Contacts
             </Typography>
             <Item
-              title="Add Users"
+              title="Manage Authorities"
               to="/team"
               icon={<PeopleOutlinedIcon />}
               selected={selected}
               setSelected={setSelected}
             />
             <Item
-              title="Contacts Information"
+              title="Victim Alert Contacts"
               to="/contacts"
               icon={<ContactsOutlinedIcon />}
               selected={selected}
@@ -216,17 +216,17 @@ const Sidebar = () => {
               color={colors.grey[300]}
               sx={{ m: "15px 0 5px 20px" }}
             >
-              Camera Management
+              Incident Management
             </Typography>
             <Item
-              title="Camera Directory"
+              title="Live Map & Streams"
               to="/buildingInfo"
               icon={<FileIcon />}
               selected={selected}
               setSelected={setSelected}
             />
             <Item
-              title="Manage Files"
+              title="Incident Video Logs"
               to="/manageFiles"
               icon={<VideocamIcon />}
               selected={selected}
@@ -247,7 +247,7 @@ const Sidebar = () => {
             >
               Pages
             </Typography>
-            <Item
+            {/* <Item
               title="Billing"
               to="/billing"
               icon={<ReceiptOutlinedIcon />}
@@ -260,7 +260,7 @@ const Sidebar = () => {
               icon={<CalendarTodayOutlinedIcon />}
               selected={selected}
               setSelected={setSelected}
-            />
+            /> */}
             <Item
               title="FAQ Page"
               to="/faq"
@@ -277,7 +277,7 @@ const Sidebar = () => {
               Charts and metrics
             </Typography>
             <Item
-              title="Building Alerts"
+              title="Alerts by Location"
               to="/bar"
               icon={<BarChartOutlinedIcon />}
               selected={selected}
@@ -285,7 +285,7 @@ const Sidebar = () => {
             />
 
             <Item
-              title="Accumulated Alerts"
+              title="Historical Reports"
               to="/line"
               icon={<TimelineOutlinedIcon />}
               selected={selected}

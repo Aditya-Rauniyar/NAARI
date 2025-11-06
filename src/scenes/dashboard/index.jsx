@@ -45,31 +45,31 @@ const Dashboard = () => {
   const [dashboardFeed, setDashboardFeed] = useState([]);
   const colors = tokens(theme.palette.mode);
   const mockTransactions = [
-    {
-      building: "Clark Building",
-      camera: "Camera region 2",
-      date: "2023-03-01",
-      alert_type: "Arson",
-    },
-    {
-      building: "Campus Village Building",
-      camera: "Camera region 4",
-      date: "2023-02-24",
-      alert_type: "Dumping",
-    },
-    {
-      building: "Engineering Building",
-      camera: "First floor south wing",
-      date: "2023-02-22",
-      alert_type: "Dumping",
-    },
-    {
-      building: "Student Union",
-      camera: "Second floor",
-      date: "2023-01-16",
-      alert_type: "Arson",
-    },
-  ];
+  {
+    building: "Sector 12 Park",
+    camera: "Camera 02",
+    date: "14:32:05",
+    alert_type: "Distress Signal",
+  },
+  {
+    building: "Main Campus Gate",
+    camera: "Camera 04",
+    date: "14:31:50",
+    alert_type: "Suspicious Behavior",
+  },
+  {
+    building: "KIET College",
+    camera: "Floor 1, Entrance",
+    date: "14:30:12",
+    alert_type: "Suspicious Behavior",
+  },
+  {
+    building: "Public Bus Stop",
+    camera: "Camera 01",
+    date: "14:29:00",
+    alert_type: "SOS Alert",
+  },
+];
   const [playerstate, setPlayerState] = useState({
     playing: true,
     muted: true,
@@ -208,7 +208,7 @@ const Dashboard = () => {
     <Box m="20px">
       {/* HEADER */}
       <Box display="flex" justifyContent="space-between" alignItems="center">
-        <Header title="DASHBOARD" subtitle="Welcome to your dashboard" />
+        <Header title="AI SURVEILLANCE" subtitle="Women Safety Incident Dashboard" />
       </Box>
 
       <Box
@@ -254,11 +254,7 @@ const Dashboard = () => {
                 fontWeight="600"
                 color={colors.grey[100]}
               >
-                {dashboardFeed[0] !== undefined
-                  ? dashboardFeed[0]["building_name"] +
-                    " - " +
-                    dashboardFeed[0]["camera_loc"]
-                  : "No data to display"}
+               "Live Feed: Sector 12 Park"
               </Typography>
             </div>
           )}
@@ -299,11 +295,7 @@ const Dashboard = () => {
                 fontWeight="600"
                 color={colors.greenAccent[100]}
               >
-                {dashboardFeed[1] !== undefined
-                  ? dashboardFeed[1]["building_name"] +
-                    " - " +
-                    dashboardFeed[1]["camera_loc"]
-                  : "No data to display"}
+               "Live Feed: Main Campus Gate"
               </Typography>
             </div>
           )}
@@ -347,11 +339,7 @@ const Dashboard = () => {
                 fontWeight="600"
                 color={colors.greenAccent[100]}
               >
-                {dashboardFeed[2] !== undefined
-                  ? dashboardFeed[2]["building_name"] +
-                    " - " +
-                    dashboardFeed[2]["camera_loc"]
-                  : "No data to display"}
+               "Live Feed: Campus Bus Stop"
               </Typography>
             </div>
           )}
@@ -392,16 +380,12 @@ const Dashboard = () => {
                 fontWeight="600"
                 color={colors.greenAccent[100]}
               >
-                {dashboardFeed[3] !== undefined
-                  ? dashboardFeed[3]["building_name"] +
-                    " - " +
-                    dashboardFeed[3]["camera_loc"]
-                  : "No data to display"}
+                "Live Feed: KIET College"
               </Typography>
             </div>
           )}
         </Box>
-        <Box
+        {/* <Box
           display="inherit"
           //gridColumn="span 2"
           gridColumn="span 4"
@@ -423,8 +407,8 @@ const Dashboard = () => {
           >
             <CameraCount />
           </Box>
-        </Box>
-        <Box
+        </Box> */}
+        {/* <Box
           display="inherit"
           //gridColumn="span 2"
           gridColumn="span 4"
@@ -446,113 +430,137 @@ const Dashboard = () => {
           >
             <Totalbuildings />
           </Box>
-        </Box>
+        </Box> */}
 
+      {/* ==================================
+        ROW 2 - FULL WIDTH CHART
+        ================================== 
+      */}
+
+      {/* HISTORICAL ALERT DATA */}
+      <Box
+        gridColumn="span 12"
+        gridRow="span 2"
+        backgroundColor={colors.primary[400]}
+      >
         <Box
-          gridColumn="span 4"
-          gridRow="span 2"
-          backgroundColor={colors.primary[400]}
+          mt="15px"
+          p="0 30px 0 30px"
+          display="flex"
+          justifyContent="space-between"
+          alignItems="center"
         >
-          <Box
-            mt="15px"
-            p="0 30px 0 30px"
-            display="flex"
-            justifyContent="space-between"
-            alignItems="center"
-          >
-            <Box>
-              <Typography
-                variant="h5"
-                fontWeight="600"
-                color={colors.grey[100]}
-              >
-                Camera Status
-              </Typography>
-            </Box>
-          </Box>
-          <Box height="255px" m="-20px 0 0 0">
-            <CameraChart isDashboard={true} />
+          <Box>
+            <Typography
+              variant="h5"
+              fontWeight="600"
+              color={colors.grey[100]}
+            >
+              Historical Alert Data
+            </Typography>
           </Box>
         </Box>
+        <Box height="250px" m="-20px 0 0 0">
+          <LineChart isDashboard={true} />
+        </Box>
+      </Box>
+
+      {/* ==================================
+        ROW 3 - FULL WIDTH CHART
+        ================================== 
+      */}
+
+      {/* ALERTS BY LOCATION */}
+      <Box
+        gridColumn="span 12"
+        gridRow="span 2"
+        backgroundColor={colors.primary[400]}
+      >
         <Box
-          gridColumn="span 8"
-          gridRow="span 2"
-          backgroundColor={colors.primary[400]}
+          mt="15px"
+          p="0 30px 0 30px"
+          display="flex"
+          justifyContent="space-between"
+          alignItems="center"
         >
-          <Box
-            mt="15px"
-            p="0 30px 0 30px"
-            display="flex"
-            justifyContent="space-between"
-            alignItems="center"
-          >
-            <Box>
-              <Typography
-                variant="h5"
-                fontWeight="600"
-                color={colors.grey[100]}
-              >
-                Alerts Generated
-              </Typography>
-            </Box>
-          </Box>
-          <Box height="250px" m="-20px 0 0 0">
-            <LineChart isDashboard={true} />
+          <Box>
+            <Typography
+              variant="h5"
+              fontWeight="600"
+              color={colors.grey[100]}
+            >
+              Alerts by Location
+            </Typography>
           </Box>
         </Box>
+        <Box height="300px" m="-20px 0 0 0">
+          <BarChart isDashboard={true} />
+        </Box>
+      </Box>
+
+      {/* ==================================
+        ROW 4 - 3 SMALL BOXES
+        ================================== 
+      */}
+
+      {/* BOX 1: INCIDENT TYPES (TODAY) */}
+      <Box
+        gridColumn="span 4"
+        gridRow="span 2"
+        backgroundColor={colors.primary[400]}
+      >
         <Box
-          gridColumn="span 4"
-          gridRow="span 2"
-          backgroundColor={colors.primary[400]}
+          mt="15px"
+          p="0 30px 0 30px"
+          display="flex"
+          justifyContent="space-between"
+          alignItems="center"
         >
-          <Box
-            mt="15px"
-            p="0 30px 0 30px"
-            display="flex"
-            justifyContent="space-between"
-            alignItems="center"
-          >
-            <Box>
-              <Typography
-                variant="h5"
-                fontWeight="600"
-                color={colors.grey[100]}
-              >
-                Users
-              </Typography>
-            </Box>
-          </Box>
-          <Box height="255px" m="-20px 0 0 0">
-            <PieChart isDashboard={true} />
+          <Box>
+            <Typography
+              variant="h5"
+              fontWeight="600"
+              color={colors.grey[100]}
+            >
+              Incident Types (Today)
+            </Typography>
           </Box>
         </Box>
+        <Box height="255px" m="-20px 0 0 0">
+          <CameraChart isDashboard={true} />
+        </Box>
+      </Box>
+
+      {/* BOX 2: RESPONDERS */}
+      <Box
+        gridColumn="span 4"
+        gridRow="span 2"
+        backgroundColor={colors.primary[400]}
+      >
         <Box
-          gridColumn="span 8"
-          gridRow="span 2"
-          backgroundColor={colors.primary[400]}
+          mt="15px"
+          p="0 30px 0 30px"
+          display="flex"
+          justifyContent="space-between"
+          alignItems="center"
         >
-          <Box
-            mt="15px"
-            p="0 30px 0 30px"
-            display="flex"
-            justifyContent="space-between"
-            alignItems="center"
-          >
-            <Box>
-              <Typography
-                variant="h5"
-                fontWeight="600"
-                color={colors.grey[100]}
-              >
-                Alerts by buildings
-              </Typography>
-            </Box>
-          </Box>
-          <Box height="300px" m="-20px 0 0 0">
-            <BarChart isDashboard={true} />
+          <Box>
+            <Typography
+              variant="h5"
+              fontWeight="600"
+              color={colors.grey[100]}
+            >
+              Responders
+            </Typography>
           </Box>
         </Box>
-        <RecentAlerts />
+        <Box height="255px" m="-20px 0 0 0">
+          <PieChart isDashboard={true} />
+        </Box>
+      </Box>
+
+      {/* BOX 3: RECENT ALERTS */}
+      <RecentAlerts />
         {/* <Box
           gridColumn="span 4"
           gridRow="span 2"

@@ -7,7 +7,7 @@ const BarChart = ({ isDashboard = false }) => {
   const colors = tokens(theme.palette.mode);
   const mockBarData = [
     {
-      building: "Clark",
+      building: "Campus Main Gate",
       Arson: 137,
       arsonColor: "hsl(229, 70%, 50%)",
       Accident: 96,
@@ -25,7 +25,7 @@ const BarChart = ({ isDashboard = false }) => {
       dumpingColor: "hsl(273, 70%, 50%)",
     },
     {
-      building: "Student Union",
+      building: "E-Block",
       Arson: 109,
       arsonColor: "hsl(72, 70%, 50%)",
       Accident: 23,
@@ -34,7 +34,7 @@ const BarChart = ({ isDashboard = false }) => {
       dumpingColor: "hsl(106, 70%, 50%)",
     },
     {
-      building: "ENG",
+      building: "Cafetria",
       Arson: 133,
       arsonColor: "hsl(257, 70%, 50%)",
       Accident: 52,

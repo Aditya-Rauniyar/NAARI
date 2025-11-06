@@ -8,7 +8,7 @@ const LineChart = ({ isCustomLineColors = false, isDashboard = false }) => {
 
   const mockLineData = [
     {
-      id: "Dumping",
+      id: "Robbery",
       color: tokens("dark").greenAccent[500],
       data: [
         {
@@ -62,7 +62,7 @@ const LineChart = ({ isCustomLineColors = false, isDashboard = false }) => {
       ],
     },
     {
-      id: "Auto Accident",
+      id: "Voilence/Assault",
       color: tokens("dark").blueAccent[300],
       data: [
         {
@@ -116,7 +116,7 @@ const LineChart = ({ isCustomLineColors = false, isDashboard = false }) => {
       ],
     },
     {
-      id: "Arson",
+      id: "False Alerts",
       color: tokens("dark").redAccent[200],
       data: [
         {
